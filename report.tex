@@ -1,0 +1,272 @@
+\documentclass{article}
+\usepackage{longtable}
+\usepackage{tabularray}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{eso-pic,graphicx}
+\usepackage[a4paper,top=3cm,bottom=2cm,left=2.5cm,right=2.5cm,marginparwidth=1.75cm]{geometry}
+\usepackage{multirow}
+\usepackage[unicode, pdftex]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}
+    {\normalfont\fontsize{12}{15}\bfseries}{\thesection}{1em}{}
+\usepackage{amsmath}
+\usepackage{amsmath,amsthm}
+\usepackage{hhline}
+\usepackage{gensymb}
+\usepackage{physics}
+\usepackage{tabularx}
+\usepackage{todonotes}
+\usepackage{gensymb}
+\usepackage{tikz}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{csquotes}
+\usepackage{siunitx}
+\sisetup{
+  scientific-notation = true,
+  print-zero-exponent=true,
+  table-alignment-mode=none
+}
+\usepackage{diagbox}
+
+\title{МатАн, Лаба 4-1, группы M3232-35}
+\author{Калиновский Арсений Владимирович M3233 Вариант 31}
+\date{}
+
+\newcommand{\lcb}{(|}
+
+\newcommand{\clb}{
+    \begin{tikzpicture}[baseline=(base)]
+    % Draw the curved part
+    \coordinate (base) at (0,0.14);
+    \draw[line width=.5pt] (0,0) arc [start angle=240, end angle=120, radius=0.25cm];
+    % Draw the vertical line
+    \draw[line width=.5pt] (0,0) -- (0,.43cm);
+    \end{tikzpicture}
+}
+
+\newcommand{\crb}{
+    \begin{tikzpicture}[baseline=(base)]
+    % Draw the curved part
+    \coordinate (base) at (0,0.14);
+    \draw[line width=.5pt] (0,0) arc [start angle=-60, end angle=60, radius=0.25cm];
+    % Draw the vertical line
+    \draw[line width=.5pt] (0,0) -- (0,.43cm);
+    \end{tikzpicture}
+}
+
+\newcommand{\ra}{\rightarrow}
+\newcommand{\deduct}{\ \mathbf{[deductio]}}
+\newcommand{\modpon}[2]{\mathbf{[\text{Modus Ponens #1, #2}]}}
+\newcommand{\ax}[1]{\mathbf{[Ax.#1]}}
+\newcommand{\da}{\downarrow}
+\newcommand{\uua}{\uparrow}
+
+\newlength{\tempheight}
+\newcommand{\Let}[0]{%
+\mathbin{\text{\settoheight{\tempheight}{\mathstrut}\raisebox{0.5\pgflinewidth}{%
+\tikz[baseline,line cap=round,line join=round] \draw (0,0) --++ (0.4em,0) --++ (0,1.5ex) --++ (-0.4em,0);%
+}}}}
+\newcommand{\bigo}[0]{\mathcal{O}}
+
+\newcommand{\no}[1]{N\textsuperscript{\underline{\scriptsize \tiny{o}}} #1}
+
+% VS2017 C++ color scheme
+\definecolor{clr-background}{RGB}{255,255,255}
+\definecolor{clr-text}{RGB}{0,0,0}
+\definecolor{clr-string}{RGB}{163,21,21}
+\definecolor{clr-namespace}{RGB}{0,0,0}
+\definecolor{clr-preprocessor}{RGB}{128,128,128}
+\definecolor{clr-keyword}{RGB}{0,0,255}
+\definecolor{clr-type}{RGB}{43,145,175}
+\definecolor{clr-variable}{RGB}{0,0,0}
+\definecolor{clr-constant}{RGB}{111,0,138} % macro color
+\definecolor{clr-comment}{RGB}{0,128,0}
+
+\lstdefinestyle{aba}{
+	backgroundcolor=\color{clr-background},
+	basicstyle=\ttfamily\footnotesize\color{clr-text}, % any text
+	stringstyle=\color{clr-string},
+	identifierstyle=\color{clr-variable}, % just about anything that isn't a directive, comment, string or known type
+	commentstyle=\color{clr-comment},
+	% listings doesn't differentiate between types and keywords (e.g. int vs return)
+	% use the user types color
+	keywordstyle=\color{clr-type},
+	keywordstyle={[2]\color{clr-constant}}, % you'll need to define these or use a custom language
+	tabsize=4
+}
+
+\lstset{style=aba}
+
+\begin{document}
+
+\maketitle
+\section*{Условие}
+$f(x) = x^3, E=[0,4], F(x) = x^2$
+\section{Аналитичный метод}
+
+\subsection{Измеримость $f$}
+$\vartriangleright$ Рассмотрим интеграл Римана функции $f$ по отрезку $E$:
+\begin{equation*}
+    \int\limits_0^4x^3 \mathrm{d}x = \left.\frac{x^4}{4}\right|_0^4 = \frac{4^4}{4} = 4^3 = 64
+\end{equation*}
+
+Таким образом, у функции существует интеграл Римана по отрезку $E$, то есть $f \in \mathfrak{R}[0, 4]$. Но из интегрируемости по Риману функции по отрезку следует суммируемость функции на том же отрезке. Значит,
+\begin{equation*}
+    f \in \mathfrak{L}(E)\text{ и }\int\limits_{[0,4]} f(x) \mathrm{d}\lambda = \int\limits_0^4x^3 \mathrm{d}x,
+\end{equation*}
+А раз $f \in \mathfrak{L}(E)$, то $f$ измерима, что и требовалось доказать. \hfill $\blacktriangleleft$
+
+\subsection{Последовательность $f_n$}
+Пусть дано произвольное $n \geq 1$. Рассмотрим разбиение отрезка $E$ на $n$ равных частей. Оно задается семейством множеств $\left\{\left[\frac{4k}{n}, \frac{4(k+1)}{n}\right)\right\}_{k = 0\dots n-1}$. Определим функцию $f_n(x)$ следующим образом:
+\begin{equation*}
+    f_n(x) = \left\{ 
+    \begin{array}{rl}
+        0, & x \in [0,\frac{4}{n}) \\
+        \left(\frac{4}{n}\right)^3, & x \in  [\frac{4}{n},\frac{8}{n}) \\
+        \vdots \\
+        \left(\frac{4(n - 1)}{n}\right)^3, & x \in [\frac{4(n-1)}{n},4) \\
+        4^3, x = 4
+    \end{array}
+    \right.
+\end{equation*}
+Понятно, что $f_n$ --- простая. Далее, так как при $x \geq 0$ функция $x^3$ монотонно возрастает, то $\forall a, b \geq 0: b \geq a \implies f(b) \geq f(a)$. Рассмотрим тогда произвольное множество из семейства (пусть это $S_i = \left[\frac{4k}{n}, \frac{4(k+1)}{n}\right)$). Тогда $\forall x \in S_i: f(x) \geq f\left(\frac{4k}{n}\right)$. Но $f_n(x) \equiv \frac{4k}{n}$ на множестве $S_i$. Значит, $f_n \leq f$ на множестве $S_i$. Множество выбрано произвольным образом, следовательно, $f_n \leq f$ на $E$.
+
+Покажем, что $f_n \rightarrow f$ почти всюду на $E$. Рассмотрим произвольное $x \in (0, 4)$. Заметим, что для произвольного $n$ $x$ будет находиться в множестве $S_k$, где $k = \left\lfloor \frac{x}{\Delta_n}\right\rfloor$, $\Delta_n = \frac{4}{n}$. Тогда $f_n(x) = \left(\left\lfloor \frac{xn}{4}\right\rfloor \cdot \frac{4}{n}\right)^3$.
+
+Заметим, что, начиная с некоторого достаточно большого номера $N$, всегда выполняются неравенства:
+\begin{equation*}
+    a_n =\frac{xn-4}{4}\cdot \frac{4}{n} \leq \left\lfloor \frac{xn}{4}\right\rfloor\cdot \frac{4}{n} \leq \frac{xn}{4}\cdot \frac{4}{n} = x = b_n
+\end{equation*}
+
+Понятно, что $a_n \xrightarrow{n \rightarrow \infty} x$, $b_n \xrightarrow{n \rightarrow \infty} x$. Значит, по теореме сжатия, $\left\lfloor \frac{xn}{4}\right\rfloor\cdot \frac{4}{n} \xrightarrow{n \rightarrow \infty} x$. Значит, $f_n(x) \xrightarrow{n \rightarrow \infty} x^3$ при $x \in (0, 4)$. В точках $0, 4$ же $f_n = f$ по построению.
+
+Итак, имеем: $\{f_n\}_1^{\infty}$ --- последовательность простых функций, таких что $f_n \leq f$ и $f_n \xrightarrow{\text{п.в на }E} f$. Это и требовалось получить.
+
+\subsection{Сходимость $f_n$ к $f$}
+$\vartriangleright$ Понятно, что $f_n$ измеримы и $f_n \xrightarrow{\text{п.в}}$ на $E$. Далее, рассмотрим $g(x) = 64$ на $E$. Очевидна, она суммириуема; при этом $|f_n(x)| \leq g(x)\ \forall n\in \mathbb{N}$ почти всюду на $E$. Значит, по теореме Лебега о мажорированной сходимости, $\lim \int _E f_n \mathrm{d}\lambda = \int_E f \mathrm{d} \lambda$. \hfill $\blacktriangleleft$.
+
+\subsection{Мера Лебега-Стилтьеса $\mu_F$}
+$\vartriangleright$
+Ясно, что на промежутке $E = [0, 4]$ функция $F(x) = x^2$ строго возрастает. Помимо этого, $F \in C[0,4]$. А значит, также является непрерывной слева. Значит, $F$ задает меру Лебега-Стилтьеса на $E$.
+\hfill $\blacktriangleleft$.
+
+\subsection{Интеграл Лебега-Стилтьеса}
+
+Заметим, что $\lim \int_E f_n \mathrm{d}\mu_F = \int_E f \mathrm{d}\mu_F$. Таким образом, чтобы найти исходный интеграл Лебега-Стилтьеса, достаточно найти его для каждой $f_n$ и вычислить предел.
+
+Понятно, что интеграл Лебега-Стилтьеса от $f_n$ равен $\sum\limits_{k = 0}^{n-1} (k\Delta_n)^3 \cdot (((k + 1)\Delta_n)^2 - (k\Delta_n)^2)$, где $\Delta_n = 4/n$. Преобразуем суммму:
+\begin{equation*}
+    \sum\limits_{k = 0}^{n-1} (k\Delta_n)^3 \cdot (((k + 1)\Delta_n)^2 - (k\Delta_n)^2) = \sum\limits_{k = 0}^{n-1} (k\Delta_n)^3 \cdot \Delta_n^2(2k + 1)
+\end{equation*}
+
+Ясно, что для этой суммы выполнены неравенства:
+\begin{equation*}
+    \sum\limits_{k = 0}^{n-1} (k\Delta_n)^3 \cdot 2k\Delta_n \cdot \Delta_n \leq \sum\limits_{k = 0}^{n-1} (k\Delta_n)^3 \cdot \Delta_n^2(2k + 1) \leq \sum\limits_{k = 0}^{n-1} ((k + 1)\Delta_n)^3 \cdot 2(k + 1)\Delta_n \cdot \Delta_n
+\end{equation*}
+Перепишем суммы:
+\begin{equation*}
+    s_n = \sum\limits_{k = 0}^{n-1} 2(k\Delta_n)^4 \cdot \Delta_n \leq \sum\limits_{k = 0}^{n-1} (k\Delta_n)^3 \cdot \Delta_n^2(2k + 1) \leq \sum\limits_{k = 0}^{n-1} 2((k + 1)\Delta_n)^4 \cdot \Delta_n = S_n
+\end{equation*}
+
+Заметим, что выражения для $s_n$ и $S_n$ есть не что иное, как нижняя и верхняя суммы Дарбу соответственно для функции $\phi(x) = 2x^4$. Понятно, что $\phi \in \mathfrak{R}[0,4]$ и $\int\limits_0^42x^4 \mathrm{d}x = \left.\frac{2x^5}{5}\right|_0^4 = \frac{2048}{5} = 409.6$. А значит, 
+\begin{equation*}
+    \int_E f \mathrm{d}\mu_F = \lim_{n \rightarrow\infty} \int_E f_n \mathrm{d}\mu_F = \int\limits_0^42x^4 \mathrm{d}x = 409.6
+\end{equation*}
+
+\newpage
+\section{Численный метод}
+\subsection{Графики $f_n$}
+Далее приведены графики функций $f_n$ при $n = 1,2,5,10,20,100,500$.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.8\linewidth]{1.png}
+    \caption{График $f_1(x)$}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.8\linewidth]{2.png}
+    \caption{График $f_2(x)$}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.9\linewidth]{5.png}
+    \caption{График $f_5(x)$}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.9\linewidth]{10.png}
+    \caption{График $f_{10}(x)$}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.9\linewidth]{20.png}
+    \caption{График $f_{20}(x)$}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.9\linewidth]{100.png}
+    \caption{График $f_{100}(x)$}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.9\linewidth]{500.png}
+    \caption{График $f_{500}(x)$}
+\end{figure}
+
+\subsection{Интеграл Лебега от $f_n$}
+В результате расчётов для различных значений $n$ получились следующие результаты:
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c|c|S|S}
+        $n$ & $\int_E f_n \mathrm{d}\lambda$ & {Ошибка} & {Среднее время, мс} \\ \hline
+        1 & 0.0000 & 6.4000e+01 & 5.2529e-04\\
+        2 & 16.0000 & 4.8000e+01 & 5.5054e-04\\
+        5 & 40.9600 & 2.3040e+01 & 1.1355e-03\\
+        10 & 51.8400 & 1.2160e+01 & 2.0896e-03\\
+        20 & 57.7600 & 6.2400e+00 & 4.0487e-03\\
+        100 & 62.7264 & 1.2736e+00 & 1.9874e-02\\
+        500 & 63.7443 & 2.5574e-01 & 1.0306e-01\\
+        1000 & 63.8721 & 1.2794e-01 & 2.1156e-01\\
+        10000 & 63.9872 & 1.2799e-02 & 2.1613e+00\\
+        1000000 & 63.9999 & 1.2800e-04 & 2.1387e+02\\
+    \end{tabular}
+    \caption{Значения интегралов Лебега от $f_n$ по $E$}
+\end{table}
+Видно, что при больших $n$ результат численного подсчета стремится к аналитически полученному значению 64, что говорит о корректности найденного значения интеграла Лебега. Также заметно, что время работы программы растет линейно с увеличением числа $n$.
+\newpage
+\subsection{Интеграл Лебега-Стилтьеса от $f_n$}
+В результате расчётов для различных значений $n$ получились следующие результаты:
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c|c|S|S}
+        $n$ & $\int_E f_n \mathrm{d}\mu_F$ & {Ошибка} & {Среднее время, мс}\\ \hline
+        1 & 0.0000 & 4.0960e+02 & 4.4132e-04\\
+        2 & 96.0000 & 3.1360e+02 & 6.5323e-04\\
+        5 & 264.7654 & 1.4483e+02 & 1.4324e-03\\
+        10 & 334.7558 & 7.4844e+01 & 2.6819e-03\\
+        20 & 371.6582 & 3.7942e+01 & 5.3152e-03\\
+        100 & 401.9373 & 7.6627e+00 & 2.5810e-02\\
+        500 & 408.0647 & 1.5353e+00 & 1.3563e-01\\
+        1000 & 408.8322 & 7.6783e-01 & 2.7225e-01\\
+        10000 & 409.5232 & 7.6798e-02 & 2.7778e+00\\
+        1000000 & 409.5992 & 7.6800e-04 & 2.7956e+02\\
+    \end{tabular}
+    \caption{Значения интегралов Лебега-Стилтьеса от $f_n$ по $E$}
+\end{table}
+Видно, что при больших $n$ результат численного подсчета стремится к аналитически полученному значению 409.6, что говорит о корректности найденного значения интеграла Лебега-Стилтьеса. Также заметно, что время работы программы растет линейно с увеличением числа $n$.
+\section{Выводы}
+\begin{enumerate}
+    \item Найдены аналитичные значения интеграла Лебега $\int_{[0,4]} x^3 \mathrm{d} \lambda$ и интеграла Лебега-Стилтьеса $\int_{[0,4]} x^3 \mathrm{d} \mu_{x^2}$. Построена последовательность простых функций, поточечно стремящихся к $x^3$ почти везде на $[0,4]$. Выявлена сходимость последовательности интегралов Лебега и Лебега-Стилтьеса от простых функций к интегралу предельной функции.
+    \item Построены графики функций $f(x) = x^3$ и $f_n$.
+    \item Получено приблизительные значения интегралов с помощью программы на PYTHON, которые очень близки к аналитически полученным значениям, что подтверждает корректность методов и теорем, примененных для аналитичного нахождения интегралов. Посчитаны абсолютные ошибки значений интегралов. Выявлено их устремление к нулю. 
+    \item Измерено время работы алгоритма. Выявлена линейная зависимость времени работы программы от индекса $n$ простой функции.
+\end{enumerate}
+\end{document}
